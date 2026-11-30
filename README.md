@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/standby-hero.png" alt="The DeskDock digital face: a white-to-grey clock in one column and an oversized date in the other, on pure black" width="860">
+  <img src="docs/deskdock-hero.png" alt="The DeskDock Black & White face: a large serif clock beside a November calendar" width="860">
 </p>
 
 ---
@@ -80,7 +80,7 @@ Every widget is a column, drawn like the app it comes from rather than a generic
 | Photos | The photos you pick, rotating on the face | Choose them from your Photos library in **Widgets**
 
 <p align="center">
-  <img src="docs/standby-widgets.png" alt="The DeskDock face with a Date column and a live Weather column" width="860">
+  <img src="docs/deskdock-widgets.png" alt="The DeskDock Black & White face with a serif clock beside the year-progress column" width="860">
 </p>
 
 Photos is read-only and asks once for access to your Photos library. If you decline, the picker explains where to turn it back on in System Settings → Privacy & Security → Photos.
@@ -171,14 +171,14 @@ To change the shortcut, click the shortcut chip in Settings and press the new co
 
 | | |
 |---|---|
-| ![Digital face](docs/standby-hero.png) | ![Analog face](docs/standby-analog.png) |
-| Black & White: Time beside Date | Black & White: one column, analog dial |
+| ![Two columns](docs/deskdock-hero.png) | ![One column](docs/deskdock-one-column.png) |
+| Black & White: Time beside Calendar | Black & White: one column, clock with seconds |
 
-![Minimal face](docs/standby-minimal.png)
+![24-hour face](docs/deskdock-seconds.png)
 
-*One column, Sunset background with the Sunrise accent: the one colour face in this set.*
+*One column, 24-hour clock with seconds and the date underneath.*
 
-These three images are rendered by the app itself (`DeskDock --render`), not mocked up, so they match what the window draws.
+These images were captured from the running app, not mocked up.
 
 ## Where your data lives
 
