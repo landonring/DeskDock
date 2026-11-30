@@ -57,7 +57,9 @@ struct StandbyRootView: View {
 
     private func burnOffset(at date: Date) -> CGSize {
         let elapsed = date.timeIntervalSince(startedAt)
-        return CGSize(width: sin(elapsed / 37) * 7, height: cos(elapsed / 53) * 5)
+        // Whole-point offsets keep glyphs on the pixel grid; fractional drift softens text.
+        return CGSize(width: (sin(elapsed / 37) * 7).rounded(),
+                      height: (cos(elapsed / 53) * 5).rounded())
     }
 
     @ViewBuilder

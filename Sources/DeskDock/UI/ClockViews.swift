@@ -79,7 +79,7 @@ struct DigitalClock: View {
         .foregroundStyle(gradient)
         .lineLimit(1)
         .minimumScaleFactor(0.7)
-        .shadow(color: settings.accentPrimary.opacity(0.3), radius: fontSize * 0.07)
+        .shadow(color: settings.accentPrimary.opacity(0.14), radius: fontSize * 0.02)
     }
 }
 

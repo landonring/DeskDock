@@ -60,6 +60,8 @@ final class StandbyController {
             let hosting = NSHostingView(rootView: root)
             hosting.frame = CGRect(origin: .zero, size: screen.frame.size)
             hosting.autoresizingMask = [.width, .height]
+            hosting.wantsLayer = true
+            hosting.layer?.contentsScale = screen.backingScaleFactor
             window.contentView = hosting
             window.setFrame(screen.frame, display: true)
             window.alphaValue = 0
