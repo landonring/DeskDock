@@ -301,4 +301,6 @@ swift run DeskDock --render-settings --out /tmp/settings.png
 
 ## License
 
-All rights reserved. No license file is included yet, so the source is not licensed for redistribution. Add a `LICENSE` before publishing a fork or shipping a modified build.
+DeskDock is source-available, not open source. You can download it, run it, read the source, change it, and build your own copy for yourself. You cannot redistribute it or publish modified builds, in source or binary form. See [LICENSE](LICENSE) for the exact terms.
+
+Copyright © 2026 Blue Hour Studio. All rights reserved.

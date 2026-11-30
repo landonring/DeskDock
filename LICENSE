@@ -1,0 +1,46 @@
+DeskDock License
+
+Copyright (c) 2026 Blue Hour Studio. All rights reserved.
+
+DeskDock is source-available, not open source. The source is published so you
+can read it, learn from it, and change it for yourself.
+
+1. Permission
+
+You may:
+
+  - download and install DeskDock from its official release;
+  - run DeskDock on your own Macs;
+  - read, copy, and modify the source code;
+  - build and run your own modified versions for your own use.
+
+You may do these things without paying a fee or asking permission, provided
+that every copy you make keeps this notice and this license with it.
+
+2. No redistribution
+
+You may not redistribute DeskDock or any modified version of it.
+
+This means you may not distribute, publish, sublicense, sell, rent, lend, or
+otherwise make available the software or its source code, in whole or in part,
+in source or binary form, to any third party. This includes uploading builds to
+an app store, a package manager, a download site, or a file-sharing service,
+and includes modified versions, renamed versions, and versions with parts
+removed or replaced.
+
+You may not present DeskDock, or a modified version of it, as your own product.
+
+3. No warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+4. Termination
+
+This license ends automatically if you break any of its terms. When it ends,
+you must stop using the software and delete any copies you made. Sections 2
+and 3 continue to apply.
