@@ -426,6 +426,10 @@ enum DeskDockTool {
             && abs(window.frame.height - original.height) < 2
         print("window restore: \(restored && !controller.isExpanded)")
 
+        controller.closeWindow()
+        print("window close: \(!window.isVisible)")
+        controller.show()
+        print("window reopen: \(window.isVisible)")
         window.close()
     }
 }

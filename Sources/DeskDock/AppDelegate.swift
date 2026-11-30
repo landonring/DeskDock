@@ -121,6 +121,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         settings.autoStandby.toggle()
     }
 
+    @objc private func menuCloseWindow() {
+        mainWindow?.closeWindow()
+    }
+
     @objc private func menuQuit() {
         NSApp.terminate(nil)
     }
@@ -151,9 +155,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         windowMenu.addItem(withTitle: "Minimize",
                            action: #selector(NSWindow.performMiniaturize(_:)),
                            keyEquivalent: "m")
-        windowMenu.addItem(withTitle: "Close",
-                           action: #selector(NSWindow.performClose(_:)),
-                           keyEquivalent: "w")
+        let close = NSMenuItem(title: "Close", action: #selector(menuCloseWindow), keyEquivalent: "w")
+        close.target = self
+        windowMenu.addItem(close)
         windowMenu.addItem(.separator())
         let fill = NSMenuItem(title: "Fill the Desktop", action: #selector(menuZoom), keyEquivalent: "")
         fill.target = self

@@ -26,6 +26,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
         window.isOpaque = false
         window.backgroundColor = .clear
         window.hasShadow = true
+        window.isReleasedWhenClosed = false
         window.minSize = NSSize(width: 720, height: 640)
         window.isMovableByWindowBackground = false
         window.collectionBehavior = [.fullScreenAuxiliary]
@@ -43,7 +44,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
 
         let view = MainWindowView(settings: settings,
                                   onShow: onShow,
-                                  onClose: { [weak window] in window?.performClose(nil) },
+                                  onClose: { [weak window] in window?.close() },
                                   onMinimize: { [weak window] in window?.miniaturize(nil) },
                                   onZoom: { [weak self] in self?.toggleExpanded() })
         window.contentView = NSHostingView(rootView: view)
@@ -58,6 +59,11 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
         }
         showWindow(nil)
         window.makeKeyAndOrderFront(nil)
+    }
+
+    /// Closes the settings window but leaves DeskDock running in the menu bar.
+    func closeWindow() {
+        window?.close()
     }
 
     /// Fills the desktop with the window, or returns it to the size it had before.

@@ -18,6 +18,7 @@ struct MainWindowView: View {
                 )
 
             WindowDragStrip(onDoubleClick: onZoom)
+                .padding(.leading, 96)
                 .frame(height: 56)
 
             HStack(spacing: 9) {
