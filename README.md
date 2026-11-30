@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/standby-hero.png" alt="The DeskDock digital face: a gradient clock in one column and an oversized date in the other, over a nebula background" width="860">
+  <img src="docs/standby-hero.png" alt="The DeskDock digital face: a white-to-grey clock in one column and an oversized date in the other, on pure black" width="860">
 </p>
 
 ---
@@ -172,11 +172,11 @@ To change the shortcut, click the shortcut chip in Settings and press the new co
 | | |
 |---|---|
 | ![Digital face](docs/standby-hero.png) | ![Analog face](docs/standby-analog.png) |
-| Nebula with Aqua: Time beside Date | Midnight with Violet: one column, analog dial |
+| Black & White: Time beside Date | Black & White: one column, analog dial |
 
 ![Minimal face](docs/standby-minimal.png)
 
-*One column, Sunset background with the Sunrise accent: just the time and the date.*
+*One column, Sunset background with the Sunrise accent: the one colour face in this set.*
 
 These three images are rendered by the app itself (`DeskDock --render`), not mocked up, so they match what the window draws.
 

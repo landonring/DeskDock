@@ -127,7 +127,7 @@ enum DeskDockTool {
         if options["--widget-demo"] != nil { enableDemoWidgets(settings) }
 
         let date = options["--time"].flatMap(time(from:)) ?? Date()
-        let content = StandbyRootView(settings: settings, startedAt: date, frozenDate: date)
+        let content = StandbyRootView(settings: settings, startedAt: Date(), frozenDate: date)
             .frame(width: width, height: height)
 
         let renderer = ImageRenderer(content: content)
