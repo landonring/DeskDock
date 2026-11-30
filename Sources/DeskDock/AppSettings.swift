@@ -213,6 +213,8 @@ final class AppSettings: ObservableObject {
 
     // Timing
     @Published var autoStandby: Bool = true { didSet { persist() } }
+    /// Steps the face aside while video, music or a call is playing.
+    @Published var pauseForMedia: Bool = true { didSet { persist() } }
     @Published var idleDelay: Double = 180 { didSet { persist() } }
     @Published var showOnAllDisplays: Bool = true { didSet { persist() } }
 
@@ -307,6 +309,7 @@ final class AppSettings: ObservableObject {
 
     private struct Stored: Codable {
         var autoStandby: Bool?
+        var pauseForMedia: Bool?
         var idleDelay: Double?
         var showOnAllDisplays: Bool?
         var hotKeyCode: Int?
@@ -357,6 +360,7 @@ final class AppSettings: ObservableObject {
 
         isHydrating = true
         if let value = stored.autoStandby { autoStandby = value }
+        if let value = stored.pauseForMedia { pauseForMedia = value }
         if let value = stored.idleDelay { idleDelay = value }
         if let value = stored.showOnAllDisplays { showOnAllDisplays = value }
         if let value = stored.hotKeyCode { hotKeyCode = value }
@@ -418,6 +422,7 @@ final class AppSettings: ObservableObject {
     private func write() {
         let stored = Stored(
             autoStandby: autoStandby,
+            pauseForMedia: pauseForMedia,
             idleDelay: idleDelay,
             showOnAllDisplays: showOnAllDisplays,
             hotKeyCode: hotKeyCode,
@@ -538,6 +543,7 @@ final class AppSettings: ObservableObject {
     func resetToDefaults() {
         isHydrating = true
         autoStandby = true
+        pauseForMedia = true
         idleDelay = 180
         showOnAllDisplays = true
         hotKeyCode = 1

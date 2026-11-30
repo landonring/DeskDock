@@ -307,6 +307,11 @@ struct SettingsContent: View {
                     }
                 }
 
+                SwitchRow(title: "Wait for media",
+                          subtitle: "Step aside while video, music or a call is playing",
+                          isOn: $settings.pauseForMedia,
+                          tint: settings.accentPrimary)
+
                 SwitchRow(title: "Cover every display",
                           subtitle: "Mirror the same face across connected screens",
                           isOn: $settings.showOnAllDisplays,

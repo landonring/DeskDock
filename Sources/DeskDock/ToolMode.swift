@@ -355,6 +355,24 @@ enum DeskDockTool {
         let storage = StorageReader.read()
         print("storage: \(Formatters.bytes(storage.freeBytes)) free of \(Formatters.bytes(storage.totalBytes))")
 
+        let media = MediaActivity.current(maxAge: 0)
+        if media.isPlaying {
+            print("media: playing (\(media.sources.joined(separator: ", ")))")
+        } else {
+            print("media: idle")
+        }
+        let mediaChecks = [
+            MediaActivity.countsAsPlayback("PreventUserIdleDisplaySleep") == true,
+            MediaActivity.countsAsPlayback("PreventUserIdleSystemSleep") == false,
+            MediaActivity.countsAsPlayback("UserIsActive") == false
+        ]
+        if mediaChecks.allSatisfy({ $0 }) {
+            print("media logic: ok")
+        } else {
+            print("media logic: FAILED")
+            exit(1)
+        }
+
         let settings = AppSettings(load: false)
         settings.savesToDisk = false
         let content = StandbyRootView(settings: settings, frozenDate: Date())

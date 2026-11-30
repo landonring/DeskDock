@@ -63,8 +63,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func monitorTick() {
         let idle = Activity.secondsSinceLastInput()
+        let media = settings.pauseForMedia ? MediaActivity.current() : .idle
 
         if standby.isPresenting {
+            // Playback wins over the clock: hand the screen back to whatever started.
+            if media.isPlaying {
+                standby.dismiss()
+                return
+            }
             let elapsed = Date().timeIntervalSince(standby.presentedAt)
             if StandbyTiming.shouldDismiss(idle: idle, sincePresentation: elapsed) {
                 standby.dismiss()
@@ -73,6 +79,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
 
         guard settings.autoStandby else { return }
+        guard !media.isPlaying else { return }
         guard idle >= settings.idleDelay else { return }
         guard !Activity.displayIsAsleep else { return }
 
@@ -119,6 +126,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func menuAutoStandby() {
         settings.autoStandby.toggle()
+    }
+
+    @objc private func menuPauseForMedia() {
+        settings.pauseForMedia.toggle()
     }
 
     @objc private func menuCloseWindow() {
@@ -208,6 +219,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         automatic.target = self
         automatic.state = settings.autoStandby ? .on : .off
         menu.addItem(automatic)
+
+        let media = NSMenuItem(title: "Wait for Media", action: #selector(menuPauseForMedia), keyEquivalent: "")
+        media.target = self
+        media.state = settings.pauseForMedia ? .on : .off
+        menu.addItem(media)
+
+        if settings.pauseForMedia {
+            let playback = MediaActivity.current()
+            if playback.isPlaying {
+                let playing = NSMenuItem(title: "Playing: \(playback.sources.joined(separator: ", "))",
+                                         action: nil,
+                                         keyEquivalent: "")
+                playing.isEnabled = false
+                menu.addItem(playing)
+            }
+        }
 
         let login = NSMenuItem(title: "Launch at Login", action: #selector(menuLaunchAtLogin), keyEquivalent: "")
         login.target = self

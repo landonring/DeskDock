@@ -111,6 +111,7 @@ Weather can use your current location, which asks for Location Services permissi
 **Behaviour**
 
 - Idle trigger from 15 seconds to 30 minutes.
+- Waits for media: while a video, song or call is playing the face stays away, and steps down if it is already showing, so nothing covers the screen. Audio on the output device and the same "keep the display awake" signals macOS lists in the battery menu are what it watches; **Wait for media** in General turns it off.
 - Holds the display awake while the face is showing, so it stays readable across the room; stops the moment you come back.
 - "Dim after" gently darkens the face after a set time, and burn-in protection nudges it a few pixels every 30 seconds.
 - Optional coverage of every connected display.
@@ -199,6 +200,7 @@ Apart from the optional Weather widget, the app makes no network requests: no up
 | Nothing appears after the idle delay | Check that **Automatic DeskDock** is on in the menu, that the display is awake, and that the Settings window is closed. |
 | The face appears during a film or a call | DeskDock does not watch the camera or the microphone. Raise the delay, or turn off Automatic DeskDock for the evening. |
 | It wakes the instant it appears | A device is sending input — a drifting mouse, a controller, a remote session. Unplug it or raise the idle delay. |
+| The face appeared over a video or a song | Playback was not visible to the system: a muted video is silent, and some apps block no sleep at all. Leave **Wait for media** on and use the shortcut to leave and re-enter, or raise the idle delay. |
 | A second monitor stays dark | Turn on **Cover every display**. |
 | The window has no title bar | It is borderless by design. Drag the top strip to move it, double-click it to fill the desktop, and use the three controls at the top left to close, minimize and fill. |
 | Only one column shows | **Appearance → Layout** is set to One column. Switch to Two columns and choose what the right one holds. |
@@ -276,6 +278,7 @@ Sources/DeskDock/
   AppSettings.swift           Settings, themes, accents, JSON persistence
   HotKey.swift                Carbon global shortcut registration
   SystemInfo.swift            Idle time, power, disk, chip, launch at login
+  MediaActivity.swift         Detects video, music and calls that are playing
   LocationProvider.swift      Location permission and reverse geocoding
   ToolMode.swift              --render, --render-settings, --make-icon, --self-test
   UI/
