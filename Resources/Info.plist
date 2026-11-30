@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleExecutable</key>
+    <string>DeskDock</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.landonring.deskedock</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>DeskDock</string>
+    <key>CFBundleDisplayName</key>
+    <string>DeskDock</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.utilities</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.0</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSHumanReadableCopyright</key>
+    <string>Copyright © 2026 Landon Ring. All rights reserved.</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>DeskDock shows the photos you choose from your library on the clock face.</string>
+    <key>NSLocationUsageDescription</key>
+    <string>DeskDock uses your location to show the weather where you are on the clock face.</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>DeskDock uses your location to show the weather where you are on the clock face.</string>
+</dict>
+</plist>

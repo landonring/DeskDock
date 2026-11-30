@@ -1,0 +1,6 @@
+.build/
+dist/
+.DS_Store
+.cloud-attachments/
+.freebuff/
+*.xcuserstate
